@@ -34,10 +34,15 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
+      # Pass the Cloudflare Web Analytics token (if the repository variable is set) to Jekyll
+      # as site.cloudflare_analytics_token via an extra config file.
       - name: Build with Jekyll
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        run: |
+          printf 'cloudflare_analytics_token: "%s"\n' "$CLOUDFLARE_ANALYTICS_TOKEN" > _config.ci.yml
+          bundle exec jekyll build --config _config.yml,_config.ci.yml --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_ANALYTICS_TOKEN }}
 
       - uses: actions/upload-pages-artifact@v4
 

@@ -15,3 +15,6 @@
 </footer>
 
 <script type="text/javascript" src="{{ '/assets/js/rotate-stickers.js' | relative_url }}"></script>
+{% if site.cloudflare_analytics_token and site.cloudflare_analytics_token != "" %}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_analytics_token | escape }}"}'></script>
+{% endif %}
